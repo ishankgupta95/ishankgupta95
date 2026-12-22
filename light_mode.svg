@@ -39,43 +39,43 @@ line {stroke-width: 1;}
 <text x="22.0" y="43.0" font-size="9" class="f-dim" letter-spacing="1.6">PROJECT LEAD @ PERSISTENT</text>
 <text x="818.0" y="40.0" font-size="9" class="f-ok" text-anchor="end" letter-spacing="1.4">ONLINE</text>
 <circle cx="773.0" cy="36.5" r="3" class="f-ok" id="led"/>
-<text x="818.0" y="24.0" font-size="11" class="fg" text-anchor="end">10y 236d</text>
+<text x="818.0" y="24.0" font-size="11" class="fg" text-anchor="end">10y 343d</text>
 <text x="740.0" y="24.0" font-size="9" class="f-dim" text-anchor="end" letter-spacing="1.2">UPTIME</text>
 <text x="740.0" y="40.0" font-size="9" class="f-dim" text-anchor="end" letter-spacing="1.2">node pune-01</text>
 <rect x="22.0" y="78.0" width="256.0" height="106.0" class="f-panel" stroke="#d9e0e8" rx="6"/>
 <text x="36.0" y="98.0" font-size="9" class="f-dim" letter-spacing="1.8">LINES WRITTEN</text>
-<text x="36.0" y="130.0" font-size="27" class="fg" font-weight="600">3,053,571</text>
-<rect x="36.0" y="144" width="203.5" height="9" fill="#1a7f37"/>
-<rect x="239.0" y="144" width="25.5" height="9" fill="#cf222e"/>
-<text x="36.0" y="171.0" font-size="9" class="f-dim">−375,398 erased · 18 repos</text>
+<text x="36.0" y="130.0" font-size="27" class="fg" font-weight="600">3,452,460</text>
+<rect x="36.0" y="144" width="197.9" height="9" fill="#1a7f37"/>
+<rect x="233.4" y="144" width="31.1" height="9" fill="#cf222e"/>
+<text x="36.0" y="171.0" font-size="9" class="f-dim">−534,334 erased · 20 repos</text>
 <rect x="292.0" y="78.0" width="256.0" height="106.0" class="f-panel" stroke="#d9e0e8" rx="6"/>
 <text x="306.0" y="98.0" font-size="9" class="f-dim" letter-spacing="1.8">NPM INSTALLS</text>
-<text x="306.0" y="130.0" font-size="27" class="fg" font-weight="600">9,864</text>
-<text x="393.0" y="130.0" font-size="10" class="f-dim">/yr</text>
-<rect x="306.0" y="151.0" width="6.6" height="2.0" class="f-faint" opacity="0.55"/>
-<rect x="315.6" y="149.3" width="6.6" height="3.7" class="f-accent"/>
-<rect x="325.2" y="142.1" width="6.6" height="10.9" class="f-accent"/>
-<rect x="334.9" y="150.4" width="6.6" height="2.6" class="f-accent"/>
-<rect x="344.5" y="150.6" width="6.6" height="2.4" class="f-accent"/>
-<rect x="354.1" y="148.4" width="6.6" height="4.6" class="f-accent"/>
-<rect x="363.8" y="151.0" width="6.6" height="2.0" class="f-accent"/>
-<rect x="373.4" y="148.2" width="6.6" height="4.8" class="f-accent"/>
-<rect x="383.0" y="148.1" width="6.6" height="4.9" class="f-accent"/>
-<rect x="392.6" y="151.0" width="6.6" height="2.0" class="f-accent"/>
-<rect x="402.2" y="150.3" width="6.6" height="2.7" class="f-accent"/>
-<rect x="411.9" y="148.0" width="6.6" height="5.0" class="f-accent"/>
-<rect x="421.5" y="151.0" width="6.6" height="2.0" class="f-accent"/>
-<rect x="431.1" y="151.0" width="6.6" height="2.0" class="f-accent"/>
-<rect x="440.8" y="151.0" width="6.6" height="2.0" class="f-accent"/>
-<rect x="450.4" y="151.0" width="6.6" height="2.0" class="f-accent"/>
-<rect x="460.0" y="151.0" width="6.6" height="2.0" class="f-accent"/>
-<rect x="469.6" y="151.0" width="6.6" height="2.0" class="f-accent"/>
-<rect x="479.2" y="147.5" width="6.6" height="5.5" class="f-accent"/>
-<rect x="488.9" y="145.4" width="6.6" height="7.6" class="f-accent"/>
-<rect x="498.5" y="142.8" width="6.6" height="10.2" class="f-accent"/>
-<rect x="508.1" y="140.0" width="6.6" height="13.0" class="f-accent"/>
-<rect x="517.8" y="148.2" width="6.6" height="4.8" class="f-accent"/>
-<rect x="527.4" y="146.5" width="6.6" height="6.5" class="f-accent"/>
+<text x="306.0" y="130.0" font-size="27" class="fg" font-weight="600">28,140</text>
+<text x="409.2" y="130.0" font-size="10" class="f-dim">/yr</text>
+<rect x="306.0" y="151.0" width="6.6" height="2.0" class="f-accent"/>
+<rect x="315.6" y="151.0" width="6.6" height="2.0" class="f-accent"/>
+<rect x="325.2" y="148.2" width="6.6" height="4.8" class="f-accent"/>
+<rect x="334.9" y="145.3" width="6.6" height="7.7" class="f-accent"/>
+<rect x="344.5" y="146.2" width="6.6" height="6.8" class="f-accent"/>
+<rect x="354.1" y="140.8" width="6.6" height="12.2" class="f-accent"/>
+<rect x="363.8" y="148.5" width="6.6" height="4.5" class="f-accent"/>
+<rect x="373.4" y="147.8" width="6.6" height="5.2" class="f-accent"/>
+<rect x="383.0" y="145.0" width="6.6" height="8.0" class="f-accent"/>
+<rect x="392.6" y="145.7" width="6.6" height="7.3" class="f-accent"/>
+<rect x="402.2" y="145.5" width="6.6" height="7.5" class="f-accent"/>
+<rect x="411.9" y="143.3" width="6.6" height="9.7" class="f-accent"/>
+<rect x="421.5" y="142.3" width="6.6" height="10.7" class="f-accent"/>
+<rect x="431.1" y="141.4" width="6.6" height="11.6" class="f-accent"/>
+<rect x="440.8" y="144.2" width="6.6" height="8.8" class="f-accent"/>
+<rect x="450.4" y="146.1" width="6.6" height="6.9" class="f-accent"/>
+<rect x="460.0" y="145.7" width="6.6" height="7.3" class="f-accent"/>
+<rect x="469.6" y="141.6" width="6.6" height="11.4" class="f-accent"/>
+<rect x="479.2" y="143.5" width="6.6" height="9.5" class="f-accent"/>
+<rect x="488.9" y="146.6" width="6.6" height="6.4" class="f-accent"/>
+<rect x="498.5" y="148.1" width="6.6" height="4.9" class="f-accent"/>
+<rect x="508.1" y="143.7" width="6.6" height="9.3" class="f-accent"/>
+<rect x="517.8" y="141.8" width="6.6" height="11.2" class="f-accent"/>
+<rect x="527.4" y="140.0" width="6.6" height="13.0" class="f-accent"/>
 <text x="306.0" y="171.0" font-size="9" class="f-dim">panchang-ts · last 12 months</text>
 <rect x="562.0" y="78.0" width="256.0" height="106.0" class="f-panel" stroke="#d9e0e8" rx="6"/>
 <text x="576.0" y="98.0" font-size="9" class="f-dim" letter-spacing="1.8">SHIPPED</text>
@@ -89,25 +89,25 @@ line {stroke-width: 1;}
 <text x="22.0" y="220.0" font-size="9" class="f-dim" letter-spacing="1.8">LANGUAGE MIX</text>
 <clipPath id="langbar"><rect x="22" y="230" width="796" height="16" rx="3"/></clipPath>
 <g clip-path="url(#langbar)">
-<rect x="22.0" y="230" width="469.0" height="16" fill="#3178c6"/>
-<rect x="490.5" y="230" width="287.5" height="16" fill="#00add8"/>
-<rect x="777.5" y="230" width="21.8" height="16" fill="#f1e05a"/>
-<rect x="798.8" y="230" width="9.0" height="16" fill="#b07219"/>
-<rect x="807.3" y="230" width="3.5" height="16" fill="#563d7c"/>
-<rect x="810.3" y="230.0" width="7.7" height="16.0" class="f-faint" opacity="0.6"/>
+<rect x="22.0" y="230" width="478.5" height="16" fill="#3178c6"/>
+<rect x="500.0" y="230" width="272.2" height="16" fill="#00add8"/>
+<rect x="771.7" y="230" width="21.6" height="16" fill="#f1e05a"/>
+<rect x="792.8" y="230" width="8.0" height="16" fill="#b07219"/>
+<rect x="800.3" y="230" width="5.9" height="16" fill="#178600"/>
+<rect x="805.8" y="230.0" width="12.2" height="16.0" class="f-faint" opacity="0.6"/>
 </g>
 <circle cx="25.5" cy="260.5" r="3.2" fill="#3178c6"/>
-<text x="35.0" y="264.0" font-size="10" class="f-dim">TypeScript 1797.2k</text>
+<text x="35.0" y="264.0" font-size="10" class="f-dim">TypeScript 2073.1k</text>
 <circle cx="166.5" cy="260.5" r="3.2" fill="#00add8"/>
-<text x="176.0" y="264.0" font-size="10" class="f-dim">Go 1100.8k</text>
+<text x="176.0" y="264.0" font-size="10" class="f-dim">Go 1178.2k</text>
 <circle cx="259.5" cy="260.5" r="3.2" fill="#f1e05a"/>
-<text x="269.0" y="264.0" font-size="10" class="f-dim">JavaScript 81.6k</text>
+<text x="269.0" y="264.0" font-size="10" class="f-dim">JavaScript 91.7k</text>
 <circle cx="388.5" cy="260.5" r="3.2" fill="#b07219"/>
 <text x="398.0" y="264.0" font-size="10" class="f-dim">Java 32.7k</text>
-<circle cx="481.5" cy="260.5" r="3.2" fill="#563d7c"/>
-<text x="491.0" y="264.0" font-size="10" class="f-dim">CSS 11.4k</text>
-<circle cx="568.5" cy="260.5" r="3.2" fill="#c2ccd6"/>
-<text x="578.0" y="264.0" font-size="10" class="f-dim">other 29.6k</text>
+<circle cx="481.5" cy="260.5" r="3.2" fill="#178600"/>
+<text x="491.0" y="264.0" font-size="10" class="f-dim">C# 23.6k</text>
+<circle cx="562.5" cy="260.5" r="3.2" fill="#c2ccd6"/>
+<text x="572.0" y="264.0" font-size="10" class="f-dim">other 53.0k</text>
 <text x="22.0" y="304.0" font-size="9" class="f-dim" letter-spacing="1.8">DRIVE BAYS</text>
 <text x="722.0" y="304.0" font-size="9" class="f-dim" text-anchor="end" letter-spacing="1.2">LINES</text>
 <text x="818.0" y="304.0" font-size="9" class="f-dim" text-anchor="end" letter-spacing="1.2">STATUS</text>
@@ -119,7 +119,7 @@ line {stroke-width: 1;}
 <text x="322.0" y="327.0" font-size="10" class="f-dim" opacity="0.75">Go · ephemeris core</text>
 <rect x="544.0" y="319.0" width="130.0" height="6.0" class="f-faint" rx="1" opacity="0.5"/>
 <rect x="544.0" y="319.0" width="130.0" height="6.0" class="f-accent" rx="1"/>
-<text x="722.0" y="327.0" font-size="11" class="fg" text-anchor="end">2382.5k</text>
+<text x="722.0" y="327.0" font-size="11" class="fg" text-anchor="end">2426.9k</text>
 <text x="818.0" y="327.0" font-size="11" class="f-dim" text-anchor="end">npm</text>
 <text x="22.0" y="352.0" font-size="9" class="f-dim">1</text>
 <text x="40.0" y="352.0" font-size="12" class="fg">dharmagya</text>
@@ -127,8 +127,8 @@ line {stroke-width: 1;}
 <text x="212.0" y="352.0" font-size="10" class="f-dim">React Native</text>
 <text x="322.0" y="352.0" font-size="10" class="f-dim" opacity="0.75">ios · android · web</text>
 <rect x="544.0" y="344.0" width="130.0" height="6.0" class="f-faint" rx="1" opacity="0.5"/>
-<rect x="544.0" y="344.0" width="18.6" height="6.0" class="f-accent" rx="1"/>
-<text x="722.0" y="352.0" font-size="11" class="fg" text-anchor="end">340.7k</text>
+<rect x="544.0" y="344.0" width="23.0" height="6.0" class="f-accent" rx="1"/>
+<text x="722.0" y="352.0" font-size="11" class="fg" text-anchor="end">430.0k</text>
 <text x="818.0" y="352.0" font-size="11" class="f-dim" text-anchor="end">app store</text>
 <text x="22.0" y="377.0" font-size="9" class="f-dim">2</text>
 <text x="40.0" y="377.0" font-size="12" class="fg">transmute</text>
@@ -136,8 +136,8 @@ line {stroke-width: 1;}
 <text x="212.0" y="377.0" font-size="10" class="f-dim">WebAssembly</text>
 <text x="322.0" y="377.0" font-size="10" class="f-dim" opacity="0.75">browser only</text>
 <rect x="544.0" y="369.0" width="130.0" height="6.0" class="f-faint" rx="1" opacity="0.5"/>
-<rect x="544.0" y="369.0" width="6.3" height="6.0" class="f-accent" rx="1"/>
-<text x="722.0" y="377.0" font-size="11" class="fg" text-anchor="end">115.9k</text>
+<rect x="544.0" y="369.0" width="17.0" height="6.0" class="f-accent" rx="1"/>
+<text x="722.0" y="377.0" font-size="11" class="fg" text-anchor="end">316.5k</text>
 <text x="818.0" y="377.0" font-size="11" class="f-dim" text-anchor="end">live</text>
 <text x="22.0" y="402.0" font-size="9" class="f-dim">3</text>
 <text x="40.0" y="402.0" font-size="12" class="fg">onstage</text>
@@ -145,11 +145,11 @@ line {stroke-width: 1;}
 <text x="212.0" y="402.0" font-size="10" class="f-dim">Canvas</text>
 <text x="322.0" y="402.0" font-size="10" class="f-dim" opacity="0.75">store assets</text>
 <rect x="544.0" y="394.0" width="130.0" height="6.0" class="f-faint" rx="1" opacity="0.5"/>
-<rect x="544.0" y="394.0" width="1.7" height="6.0" class="f-accent" rx="1"/>
-<text x="722.0" y="402.0" font-size="11" class="fg" text-anchor="end">31.6k</text>
+<rect x="544.0" y="394.0" width="2.1" height="6.0" class="f-accent" rx="1"/>
+<text x="722.0" y="402.0" font-size="11" class="fg" text-anchor="end">39.3k</text>
 <text x="818.0" y="402.0" font-size="11" class="f-dim" text-anchor="end">live</text>
 <line x1="22.0" y1="424.0" x2="818.0" y2="424.0" class="s-edge"/>
-<text x="22.0" y="442.0" font-size="10" class="f-dim">1,961 commits · 18 repos · 10 years</text>
+<text x="22.0" y="442.0" font-size="10" class="f-dim">2,049 commits · 20 repos · 10 years</text>
 <text x="818.0" y="442.0" font-size="10" class="f-dim" text-anchor="end">ishank.dev  ·  in/ishankg  ·  ishank1995@gmail.com</text>
-<!--readings {"additions": 3053571, "attributed": 3053273, "bays": [{"label": "panchang", "loc": 2382538, "note": "Go \u00b7 ephemeris core", "stack": "TypeScript", "status": "npm"}, {"label": "dharmagya", "loc": 340688, "note": "ios \u00b7 android \u00b7 web", "stack": "React Native", "status": "app store"}, {"label": "transmute", "loc": 115932, "note": "browser only", "stack": "WebAssembly", "status": "live"}, {"label": "onstage", "loc": 31592, "note": "store assets", "stack": "Canvas", "status": "live"}], "commits": 1961, "deletions": 375398, "lang_other": 29633, "langs": [["TypeScript", 1797195], ["Go", 1100792], ["JavaScript", 81578], ["Java", 32679], ["CSS", 11395]], "npm_packages": ["panchang-ts"], "npm_total": 9864, "npm_weeks": [357, 1058, 256, 230, 442, 148, 464, 477, 131, 260, 481, 98, 126, 149, 164, 107, 144, 530, 737, 989, 1259, 462, 633], "repos": 18, "shipped": 4, "stamp": "2026-09-06 04:10 UTC", "uptime_d": 236, "uptime_y": 10} -->
+<!--readings {"additions": 3452460, "attributed": 3452162, "bays": [{"label": "panchang", "loc": 2426930, "note": "Go \u00b7 ephemeris core", "stack": "TypeScript", "status": "npm"}, {"label": "dharmagya", "loc": 430028, "note": "ios \u00b7 android \u00b7 web", "stack": "React Native", "status": "app store"}, {"label": "transmute", "loc": 316530, "note": "browser only", "stack": "WebAssembly", "status": "live"}, {"label": "onstage", "loc": 39309, "note": "store assets", "stack": "Canvas", "status": "live"}], "commits": 2049, "deletions": 534334, "lang_other": 52986, "langs": [["TypeScript", 2073062], ["Go", 1178191], ["JavaScript", 91651], ["Java", 32679], ["C#", 23593]], "npm_packages": ["panchang-ts"], "npm_total": 28140, "npm_weeks": [363, 1071, 252, 215, 447, 156, 591, 343, 130, 276, 494, 103, 146, 145, 167, 131, 200, 582, 941, 836, 1491, 554, 639, 974, 887, 910, 1187, 1303, 1420, 1076, 845, 893, 1387, 1157, 785, 597, 1131, 1366, 1587], "repos": 20, "shipped": 4, "stamp": "2026-12-22 04:31 UTC", "uptime_d": 343, "uptime_y": 10} -->
 </svg>
