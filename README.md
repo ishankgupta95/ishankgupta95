@@ -1,44 +1,39 @@
 <a href="https://ishank.dev">
   <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ishankgupta95/ishankgupta95/master/dark_mode_mobile.svg">
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/ishankgupta95/ishankgupta95/master/light_mode_mobile.svg">
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ishankgupta95/ishankgupta95/master/dark_mode.svg">
-    <img alt="Ishank Gupta's GitHub profile" src="https://raw.githubusercontent.com/ishankgupta95/ishankgupta95/master/light_mode.svg">
+    <img alt="Ishank Gupta's GitHub stats" src="https://raw.githubusercontent.com/ishankgupta95/ishankgupta95/master/light_mode.svg">
   </picture>
 </a>
 
 ## Projects
 
-| | What it is | Built with |
-| :-- | :-- | :-- |
-| **[panchang-ts](https://www.npmjs.com/package/panchang-ts)** | Pure TypeScript library for Hindu Panchang calculations: Tithi, Nakshatra, Yoga, Karana, Vara, sunrise/sunset, Rahu Kalam, Gulika, Yamaganda, Abhijit Muhurta. Zero native dependencies, Hermes-safe. | `TypeScript` |
-| **[Dharmagya](https://dharmagya.app)** | Daily Panchang, aartis, and the Hindu calendar. Android and iOS app that runs fully offline, plus a Next.js web build sharing the same calculation core. | `React Native` `Expo` `Next.js` |
-| **[Transmute](https://transmute.tools)** | Converts images, PDFs, audio, and video in the browser. There is no upload endpoint, so there is nothing to leak. | `Next.js` `WebAssembly` |
-| **[Onstage](https://ishankgupta95.github.io/OnStage/)** | App Store and Play Store screenshot studio. 24 device frames, 20 layouts, pixel-exact exports per store slot. | `Next.js` `Canvas` |
+### [panchang](https://github.com/ishankgupta95/panchang)
+A Hindu calendar and Jyotish engine with its own ephemeris: tithi, nakshatra, muhurta, festivals, birth charts and more. Available in TypeScript and Go with no runtime dependencies, and every change is checked to make sure both give the same answers.
 
-## How the pieces fit
+[npm](https://www.npmjs.com/package/panchang-ts) · [Go package](https://pkg.go.dev/github.com/ishankgupta95/panchang/source/go/v5/panchang) · [Docs](https://dharmagya.app/docs/panchang-ts)
 
-```
-                    ephemeris math
-                          │
-                  ┌───────▼────────┐
-                  │   panchang-ts  │   npm, zero deps
-                  └───────┬────────┘
-                          │ imported by
-              ┌───────────▼───────────┐
-              │       Dharmagya       │
-              ├───────────┬───────────┤
-              │  iOS/And  │    web    │
-              │  offline  │  Next.js  │
-              └───────────┴───────────┘
+### [Dharmagya](https://dharmagya.app)
+Daily Panchang, aartis, chalisas, muhurat and the Hindu calendar, built on panchang. The mobile app is offline-first, with a web version alongside it.
 
-  Transmute  ──▶  ffmpeg.wasm / libvips  ──▶  file    │ client only
-  Onstage    ──▶  canvas compositor      ──▶  PNG     │ client only
-```
+[Web](https://dharmagya.app) · [Google Play](https://play.google.com/store/apps/details?id=com.ishank1995.dharmagya)
 
-## Working notes
+### [Transmute](https://transmute.tools)
+190 tools for images, PDFs, audio, video and developer data, all running in the browser. Files never leave your device.
 
-> Astronomical math is unforgiving. `panchang-ts` exists because most Panchang
-> libraries quietly disagree with each other by several minutes, and in this
-> domain minutes are the entire point.
+[Web](https://transmute.tools) · [Source](https://github.com/ishankgupta95/transmute)
 
-> Privacy is an architecture decision, not a policy page. Transmute cannot leak
-> your files because it never receives them.
+### [OnStage](https://ishankgupta95.github.io/OnStage/)
+A screenshot studio for the App Store and Play Store. Design on a canvas with device frames and layouts, then export every size the stores need.
+
+[Web](https://ishankgupta95.github.io/OnStage/) · [Source](https://github.com/ishankgupta95/OnStage)
+
+### [PC Vitals](https://github.com/ishankgupta95/PCVitals)
+A lightweight Windows monitor that puts CPU, GPU, memory and network readings right on the taskbar, with a full sensor dashboard one click away.
+
+[Source](https://github.com/ishankgupta95/PCVitals)
+
+---
+
+[ishank.dev](https://ishank.dev) · [LinkedIn](https://www.linkedin.com/in/ishankg)
