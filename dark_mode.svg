@@ -15,7 +15,7 @@ text {fill: #f0f3f6;}
 <text x="36.0" y="50.0" font-size="22" class="fg" font-weight="600">Ishank Gupta</text>
 <text x="36.0" y="72.0" font-size="13" class="f-dim">Project Lead at Persistent</text>
 <text x="804.0" y="50.0" font-size="13" class="f-dim" text-anchor="end">10 years of software engineering experience</text>
-<text x="36.0" y="132.0" font-size="34" class="fg" letter-spacing="-0.8" font-weight="600">2,052</text>
+<text x="36.0" y="132.0" font-size="34" class="fg" letter-spacing="-0.8" font-weight="600">2,057</text>
 <text x="36.0" y="155.0" font-size="13" class="f-dim">commits</text>
 <text x="228.0" y="132.0" font-size="34" class="fg" letter-spacing="-0.8" font-weight="600">28.1k</text>
 <text x="228.0" y="155.0" font-size="13" class="f-dim">npm installs a year</text>
@@ -26,12 +26,12 @@ text {fill: #f0f3f6;}
 <text x="36.0" y="196.0" font-size="13" class="f-dim">Languages</text>
 <clipPath id="langbar"><rect x="36" y="210" width="768" height="6" rx="3"/></clipPath>
 <g clip-path="url(#langbar)">
-<rect x="36.0" y="210" width="604.1" height="6" fill="#3178c6"/>
-<rect x="639.6" y="210" width="75.8" height="6" fill="#00add8"/>
-<rect x="714.9" y="210" width="33.6" height="6" fill="#178600"/>
-<rect x="748.0" y="210" width="19.4" height="6" fill="#f1e05a"/>
-<rect x="766.9" y="210" width="13.6" height="6" fill="#3572a5"/>
-<rect x="780.0" y="210" width="24.5" height="6" fill="#4b535d"/>
+<rect x="36.0" y="210" width="604.4" height="6" fill="#3178c6"/>
+<rect x="639.9" y="210" width="75.8" height="6" fill="#00add8"/>
+<rect x="715.2" y="210" width="33.6" height="6" fill="#178600"/>
+<rect x="748.3" y="210" width="19.4" height="6" fill="#f1e05a"/>
+<rect x="767.2" y="210" width="13.6" height="6" fill="#3572a5"/>
+<rect x="780.3" y="210" width="24.2" height="6" fill="#4b535d"/>
 </g>
 <circle cx="40.0" cy="233.5" r="4" fill="#3178c6"/>
 <text x="52.0" y="238.0" font-size="13" class="fg">TypeScript</text>
@@ -51,5 +51,5 @@ text {fill: #f0f3f6;}
 <circle cx="570.7" cy="253.5" r="4" fill="#4b535d"/>
 <text x="582.7" y="258.0" font-size="13" class="fg">Other</text>
 <text x="804.0" y="258.0" font-size="13" class="f-dim" text-anchor="end">3%</text>
-<!--readings {"additions": 3453144, "attributed": 3452846, "bays": [{"label": "panchang", "loc": 2426930, "note": "Go \u00b7 ephemeris core", "stack": "TypeScript", "status": "npm"}, {"label": "dharmagya", "loc": 430028, "note": "ios \u00b7 android \u00b7 web", "stack": "React Native", "status": "app store"}, {"label": "transmute", "loc": 316530, "note": "browser only", "stack": "WebAssembly", "status": "live"}, {"label": "onstage", "loc": 39332, "note": "store assets", "stack": "Canvas", "status": "live"}, {"label": "pc vitals", "loc": 23593, "note": "windows taskbar", "stack": "C#", "status": "live"}], "code_langs": [["TypeScript", 18261254], ["Go", 2277244], ["C#", 1002227], ["JavaScript", 571421], ["Python", 396912]], "code_other": 725501, "commits": 2052, "deletions": 535664, "lang_other": 53484, "langs": [["TypeScript", 2073240], ["Go", 1178191], ["JavaScript", 91659], ["Java", 32679], ["C#", 23593]], "npm_packages": ["panchang-ts"], "npm_releases": 37, "npm_total": 28140, "npm_weeks": [363, 1071, 252, 215, 447, 156, 591, 343, 130, 276, 494, 103, 146, 145, 167, 131, 200, 582, 941, 836, 1491, 554, 639, 974, 887, 910, 1187, 1303, 1420, 1076, 845, 893, 1387, 1157, 785, 597, 1131, 1366, 1587], "repos": 20, "shipped": 5, "stamp": "2026-12-22 05:04 UTC", "uptime_d": 343, "uptime_y": 10} -->
+<!--readings {"additions": 3453400, "attributed": 3453102, "bays": [{"label": "panchang", "loc": 2426993, "note": "Go \u00b7 ephemeris core", "stack": "TypeScript", "status": "npm"}, {"label": "dharmagya", "loc": 430028, "note": "ios \u00b7 android \u00b7 web", "stack": "React Native", "status": "app store"}, {"label": "transmute", "loc": 316564, "note": "browser only", "stack": "WebAssembly", "status": "live"}, {"label": "onstage", "loc": 39332, "note": "store assets", "stack": "Canvas", "status": "live"}, {"label": "pc vitals", "loc": 23593, "note": "windows taskbar", "stack": "C#", "status": "live"}], "code_langs": [["TypeScript", 18257865], ["Go", 2277244], ["C#", 1002227], ["JavaScript", 571318], ["Python", 394759]], "code_other": 716964, "commits": 2057, "deletions": 536186, "lang_other": 53133, "langs": [["TypeScript", 2073783], ["Go", 1178221], ["JavaScript", 91693], ["Java", 32679], ["C#", 23593]], "npm_packages": ["panchang-ts"], "npm_releases": 37, "npm_total": 28140, "npm_weeks": [363, 1071, 252, 215, 447, 156, 591, 343, 130, 276, 494, 103, 146, 145, 167, 131, 200, 582, 941, 836, 1491, 554, 639, 974, 887, 910, 1187, 1303, 1420, 1076, 845, 893, 1387, 1157, 785, 597, 1131, 1366, 1587], "repos": 20, "shipped": 5, "stamp": "2026-12-22 06:47 UTC", "uptime_d": 343, "uptime_y": 10} -->
 </svg>
