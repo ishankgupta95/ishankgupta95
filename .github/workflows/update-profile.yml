@@ -2,8 +2,8 @@ name: Update profile SVGs
 
 on:
   schedule:
-    # 04:00 UTC daily (09:30 IST)
-    - cron: "0 4 * * *"
+    # 04:00 UTC every Monday (09:30 IST)
+    - cron: "0 4 * * 1"
   push:
     branches: [master]
     paths:
@@ -22,9 +22,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 

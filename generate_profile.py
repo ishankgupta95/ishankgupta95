@@ -7,15 +7,17 @@ import sys
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
+from types import SimpleNamespace
 
 # ─────────────────────────────────────────────────────────────────────────
 # CONFIG — edit this block, re-run the script, commit the SVGs.
 # ─────────────────────────────────────────────────────────────────────────
 
 USERNAME = "ishankgupta95"
-NAME = "ISHANK GUPTA"
-NODE = "pune-01"
-ROLE = "PROJECT LEAD @ PERSISTENT"
+NAME = "Ishank Gupta"
+ROLE = "Project Lead at Persistent"
+# Typed by hand: the API only knows the age of the GitHub account.
+EXPERIENCE = "10 years of software engineering experience"
 FALLBACK_SINCE = datetime(2016, 1, 15, tzinfo=timezone.utc)
 # `slugs` is a list because one shipped thing is not always one repo — dharmagya
 # is an app and a website, and the row should read as the whole product.
@@ -29,19 +31,22 @@ BAYS = [
      "stack": "WebAssembly", "note": "browser only", "status": "live"},
     {"label": "onstage", "slugs": ["ishankgupta95/OnStage"],
      "stack": "Canvas", "note": "store assets", "status": "live"},
+    {"label": "pc vitals", "slugs": ["ishankgupta95/PCVitals"],
+     "stack": "C#", "note": "windows taskbar", "status": "live"},
 ]
 
 # The npm package kept its name when the GitHub repo was renamed to `panchang`.
 NPM_PACKAGES = ["panchang-ts"]
+
+# Devotional texts stored as TypeScript: content, not code, and big enough to
+# drown out everything else in the language mix.
+CONTENT_REPOS = {"ishankgupta95/hindu-devotional-texts"}
 
 # Commits authored from an email GitHub cannot link back to the account are
 # invisible to an author-filtered history. Anything here counts as ours.
 # `ishank195` is a typo that git config carried for years across several repos —
 # adding the address to the GitHub account would fix attribution at the source.
 AUTHOR_EMAILS = {"ishank1995@gmail.com", "ishank195@gmail.com"}
-PLATFORMS = "npm · ios · android · web"
-
-LINKS = "ishank.dev  ·  in/ishankg  ·  ishank1995@gmail.com"
 
 CHIP_COLORS = {
     "TypeScript": "#3178c6", "JavaScript": "#f1e05a", "Go": "#00add8",
@@ -62,37 +67,44 @@ def chip_color(name):
     return f"hsl({sum(ord(c) * 7 for c in name) % 360}, 52%, 56%)"
 
 # ─────────────────────────────────────────────────────────────────────────
-# Layout — one 840px-wide instrument face.
+# Layout — totals, a trend line and a language bar, for desktop and phone.
 # ─────────────────────────────────────────────────────────────────────────
 
-W = 840
-PAD = 22
-FONT = ("ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,"
-        "'DejaVu Sans Mono',monospace")
+FONT = ("-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',"
+        "Helvetica,Arial,sans-serif")
 
-HEADER_H = 58
-GAUGE_Y, GAUGE_H, GAUGE_GAP = 78, 106, 14
-GAUGE_W = (W - 2 * PAD - 2 * GAUGE_GAP) / 3
+LEGEND_GAP = 28
 
-LANGS_Y, LANGS_H = 208, 66           # label strip, stacked bar, legend
-LANG_BAR_Y, LANG_BAR_H = LANGS_Y + 22, 16
 
-BAYS_Y, BAY_ROW = LANGS_Y + LANGS_H + 20, 25
-BAYS_H = 16 + len(BAYS) * BAY_ROW
+def layout(**spec):
+    g = SimpleNamespace(**spec)
+    g.legend_w = (g.col_w - LEGEND_GAP) / 2
+    return g
 
-FOOT_Y = BAYS_Y + BAYS_H + 20
-H = FOOT_Y + 30
+
+# Keyed by filename suffix. The README picks one by viewport width: scaled down
+# to a phone, the desktop panel's captions shrink to about 5px.
+LAYOUTS = {
+    "": layout(
+        w=840, h=308, pad=36, text=13, stacked=False,
+        name_size=22, name_y=50, role_y=72, exp_y=50,
+        total_cols=4, total_row=0, totals_y=132,
+        col_w=360, trend_y=196, langs_y=196, legend_row=20),
+    "_mobile": layout(
+        w=400, h=560, pad=24, text=14, stacked=True,
+        name_size=24, name_y=50, role_y=75, exp_y=96,
+        total_cols=2, total_row=78, totals_y=156,
+        col_w=352, trend_y=304, langs_y=430, legend_row=24),
+}
 
 THEMES = {
     "dark": {
-        "bg": "#0b0f14", "panel": "#111820", "edge": "#1d2833", "grid": "#19212b",
-        "fg": "#d6dee7", "dim": "#66788a", "faint": "#33414f",
-        "ok": "#35c46a", "warn": "#e0a03a", "crit": "#f0603f", "accent": "#4fc3d9",
+        "bg": "#0d1117", "edge": "#262c36", "fg": "#f0f3f6", "dim": "#8d96a0",
+        "faint": "#4b535d", "accent": "#4fc3d9",
     },
     "light": {
-        "bg": "#ffffff", "panel": "#f6f8fa", "edge": "#d9e0e8", "grid": "#e9eef3",
-        "fg": "#131a22", "dim": "#5f6d7c", "faint": "#c2ccd6",
-        "ok": "#1a7f37", "warn": "#9a6700", "crit": "#cf222e", "accent": "#0d7d92",
+        "bg": "#ffffff", "edge": "#d8dee4", "fg": "#1f2328", "dim": "#59636e",
+        "faint": "#afb8c1", "accent": "#0d7d92",
     },
 }
 
@@ -362,8 +374,17 @@ def fetch_loc(repos, token, listing_complete=False):
             sum(v["deletions"] for v in cache.values()))
 
 
+def npm_releases(package):
+    req = urllib.request.Request(
+        f"https://registry.npmjs.org/{package}",
+        headers={"Accept": "application/vnd.npm.install-v1+json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        versions = json.loads(r.read())["versions"]
+    return sum("-" not in version for version in versions)  # skip prereleases
+
+
 def fetch_npm(packages):
-    daily = {}
+    daily, releases = {}, 0
     for package in packages:
         req = urllib.request.Request(
             f"https://api.npmjs.org/downloads/range/last-year/{package}",
@@ -377,12 +398,18 @@ def fetch_npm(packages):
         for point in points:
             daily[point["day"]] = daily.get(point["day"], 0) + point["downloads"]
 
+    try:
+        releases = sum(npm_releases(package) for package in packages)
+    except Exception as exc:
+        print(f"  ! npm releases: {exc}", file=sys.stderr)
+
     series = sorted(daily.items())
     starts = range(0, max(len(series) - 6, 0), 7)
     weeks = [sum(v for _, v in series[i:i + 7]) for i in starts]
 
     first = next((i for i, v in enumerate(weeks) if v), 0)
-    return {"weeks": weeks[first:], "total": sum(daily.values())}
+    return {"weeks": weeks[first:], "total": sum(daily.values()),
+            "releases": releases}
 
 
 def fetch_public():
@@ -422,7 +449,8 @@ def fetch_public():
 # Fallbacks — where readings come from when the API can't answer.
 # ───────────────────────────────────────────────────────────────────────
 
-STALE_OK = ("commits", "additions", "deletions", "npm_weeks", "npm_total")
+STALE_OK = ("commits", "additions", "deletions", "npm_weeks", "npm_total",
+            "npm_releases")
 
 
 def previous_readings():
@@ -450,7 +478,7 @@ def normalize(readings):
     uptime = now - FALLBACK_SINCE
     defaults = {
         "langs": [], "lang_other": 0, "attributed": 0,
-        "npm_weeks": [], "npm_total": 0,
+        "npm_weeks": [], "npm_total": 0, "npm_releases": 0,
         "npm_packages": NPM_PACKAGES, "shipped": len(BAYS),
         "uptime_y": uptime.days // 365, "uptime_d": uptime.days % 365,
         "repos": 0, "commits": 0, "additions": 0, "deletions": 0,
@@ -478,7 +506,9 @@ def load_cache():
 def cache_readings():
     cache = load_cache()
     langs, lang_other, attributed = language_lines(cache)
+    code_langs, code_other = language_code(cache)
     return {
+        "code_langs": code_langs, "code_other": code_other,
         "langs": langs, "lang_other": lang_other, "attributed": attributed,
         "bays": [{
             "label": bay["label"], "note": bay["note"], "stack": bay["stack"],
@@ -487,6 +517,18 @@ def cache_readings():
                        for slug in bay["slugs"]),
         } for bay in BAYS],
     }
+
+
+def language_code(cache, top=5):
+    """Bytes of code by language, as GitHub measures them: no JSON, no generated
+    files. Lines can't say this, since a repo's lines include its test data."""
+    sizes = {}
+    for repo, entry in cache.items():
+        if repo not in CONTENT_REPOS:
+            for name, size in (entry.get("languages") or {}).items():
+                sizes[name] = sizes.get(name, 0) + size
+    ranked = sorted(sizes.items(), key=lambda kv: -kv[1])
+    return [list(kv) for kv in ranked[:top]], sum(v for _, v in ranked[top:])
 
 
 def language_lines(cache, top=5):
@@ -519,6 +561,7 @@ def derive(raw):
 
     readings = {
         "npm_weeks": npm.get("weeks", []), "npm_total": npm.get("total", 0),
+        "npm_releases": npm.get("releases", 0),
         "npm_packages": NPM_PACKAGES,
         "shipped": len(BAYS),
         "uptime_y": uptime.days // 365, "uptime_d": uptime.days % 365,
@@ -547,212 +590,130 @@ def txt(x, y, s, size=11, fill="fg", anchor="start", weight=400, track=0, opacit
             f'class="{fill}"{a}{t}{w}{o}>{esc(s)}</text>')
 
 
-def rect(x, y, w, h, fill=None, stroke=None, r=0, opacity=None):
-    f = f' class="{fill}"' if fill else ' fill="none"'
-    s = f' stroke="{stroke}"' if stroke else ""
-    rr = f' rx="{r}"' if r else ""
-    o = f' opacity="{opacity}"' if opacity is not None else ""
-    return f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}"{f}{s}{rr}{o}/>'
-
-
-def hline(x1, x2, y, cls, opacity=None):
-    o = f' opacity="{opacity}"' if opacity is not None else ""
-    return (f'<line x1="{x1:.1f}" y1="{y:.1f}" x2="{x2:.1f}" y2="{y:.1f}" '
-            f'class="s-{cls}"{o}/>')
-
-
 def comma(n):
     return f"{n:,}"
 
 
-def kilo(n):
-    """182441 -> '182.4k'; small numbers stay exact."""
-    if n >= 1000:
+def short(n):
+    """3452460 -> '3.5M', 28140 -> '28.1k'; four digits and under stay exact."""
+    if n >= 999_950:
+        return f"{n / 1_000_000:.1f}M"
+    if n >= 10_000:
         return f"{n / 1000:.1f}k"
-    return str(n)
+    return comma(n)
 
 
 # ─────────────────────────────────────────────────────────────────────────
-# Panel sections
+# Panel sections — each takes the layout `g`, so one set of drawing code
+# serves both the desktop panel and the phone one.
 # ─────────────────────────────────────────────────────────────────────────
 
-def draw_header(r, t):
-    out = [rect(0, 0, W, HEADER_H, fill="f-panel")]
-    out.append(hline(0, W, HEADER_H - 0.5, "edge"))
-    out.append(txt(PAD, 27, NAME, size=17, weight=600, track=2.4))
-    out.append(txt(PAD, 43, ROLE, size=9, fill="f-dim", track=1.6))
-
-    x = W - PAD
-    out.append(txt(x, 40, "ONLINE", size=9, fill="f-ok", anchor="end", track=1.4))
-    out.append(f'<circle cx="{x - 45:.1f}" cy="{36.5}" r="3" class="f-ok" '
-               f'id="led"/>')
-    out.append(txt(x, 24, f"{r['uptime_y']}y {r['uptime_d']:03d}d",
-                   size=11, anchor="end"))
-    out.append(txt(x - 78, 24, "UPTIME", size=9, fill="f-dim", anchor="end", track=1.2))
-    out.append(txt(x - 78, 40, f"node {NODE}", size=9, fill="f-dim",
-                   anchor="end", track=1.2))
-    return out
-
-
-CELLS, CELL_GAP, METER_Y, METER_H = 24, 3, GAUGE_Y + 62, 13
-
-
-def draw_card(x, label, value, unit, note, meter, t):
-    """One card: caption, big reading, unit, meter, footnote.
-
-    `meter` is ("hist", [values]) for a one-cell-per-period histogram, or
-    ("mix", [(value, colour), ...]) for a proportional stacked bar.
-    """
-    y = GAUGE_Y
-    out = [rect(x, y, GAUGE_W, GAUGE_H, fill="f-panel", stroke=t["edge"], r=6)]
-    out.append(txt(x + 14, y + 20, label, size=9, fill="f-dim", track=1.8))
-    out.append(txt(x + 14, y + 52, value, size=27, weight=600))
-    if unit:
-        out.append(txt(x + len(value) * 16.2 + 20, y + 52, unit, size=10,
-                       fill="f-dim"))
-
-    span = GAUGE_W - 28
-    kind, data = meter
-    if kind == "hist":
-        cw = (span - CELL_GAP * (CELLS - 1)) / CELLS
-        top = max(max(data, default=0), 1)
-        cells = ([0] * (CELLS - len(data)) + list(data))[-CELLS:]
-        for i, v in enumerate(cells):
-            h = max(METER_H * v / top, 2)
-            out.append(rect(x + 14 + i * (cw + CELL_GAP), METER_Y + METER_H - h,
-                            cw, h, fill="f-accent" if v else "f-faint",
-                            opacity=None if v else 0.55))
+def draw_header(r, t, g):
+    out = [txt(g.pad, g.name_y, NAME, size=g.name_size, weight=600),
+           txt(g.pad, g.role_y, ROLE, size=g.text, fill="f-dim")]
+    if g.stacked:
+        out.append(txt(g.pad, g.exp_y, EXPERIENCE, size=g.text, fill="f-dim"))
     else:
-        total = sum(v for v, _ in data) or 1
-        bx = float(x + 14)
-        for value_, color in data:
-            w = span * value_ / total
-            out.append(f'<rect x="{bx:.1f}" y="{METER_Y + 4}" '
-                       f'width="{w + 0.5:.1f}" height="9" fill="{color}"/>')
-            bx += w
-
-    out.append(txt(x + 14, y + 93, note, size=9, fill="f-dim"))
+        out.append(txt(g.w - g.pad, g.exp_y, EXPERIENCE, size=g.text,
+                       fill="f-dim", anchor="end"))
     return out
 
-def draw_cards(r, t):
-    """Three totals. Each only grows, so a quiet month never reads as decline."""
+
+def totals(r):
+    """(reading, caption) pairs. Each only grows, so a quiet month never reads
+    as decline. No line count: most of those lines are generated test data."""
+    return [
+        (short(r["commits"]), "commits"),
+        (short(r["npm_total"]), "npm installs a year"),
+        (short(r["npm_releases"]), "npm releases"),
+        (short(r["shipped"]), "projects shipped"),
+    ]
+
+
+def draw_totals(r, t, g):
     out = []
-
-    written, erased = r["additions"], r["deletions"]
-    out += draw_card(PAD, "LINES WRITTEN", comma(written), "",
-                     f"−{comma(erased)} erased · {r['repos']} repos",
-                     ("mix", [(written, t["ok"]), (erased, t["crit"])]), t)
-
-    packages = " · ".join(r["npm_packages"]) or "npm"
-    out += draw_card(PAD + GAUGE_W + GAUGE_GAP, "NPM INSTALLS",
-                     comma(r["npm_total"]), "/yr",
-                     f"{packages} · last 12 months",
-                     ("hist", r["npm_weeks"][-CELLS:]), t)
-
-    mix = [(1, chip_color(bay["stack"])) for bay in r["bays"]]
-    out += draw_card(PAD + 2 * (GAUGE_W + GAUGE_GAP), "SHIPPED",
-                     str(r["shipped"]), "projects", PLATFORMS, ("mix", mix), t)
+    width = (g.w - 2 * g.pad) / g.total_cols
+    for i, (value, caption) in enumerate(totals(r)):
+        x = g.pad + (i % g.total_cols) * width
+        y = g.totals_y + (i // g.total_cols) * g.total_row
+        out.append(txt(x, y, value, size=34, weight=600, track=-0.8))
+        out.append(txt(x, y + 23, caption, size=g.text, fill="f-dim"))
     return out
 
 
-def draw_langs(r, t):
-    """Stacked bar of authored lines by language, with a packed legend."""
-    x0, x1 = PAD, W - PAD
-    out = [txt(x0, LANGS_Y + 12, "LANGUAGE MIX", size=9, fill="f-dim", track=1.8)]
-
-    segments = [(name, value) for name, value in r["langs"] if value > 0]
-    total = sum(v for _, v in segments) + r["lang_other"]
-    if not total:
-        out.append(txt(x0, LANGS_Y + 38, "no language data", size=10, fill="f-dim"))
+def draw_trend(r, t, g):
+    """Weekly npm installs as a single line with a soft fill under it."""
+    x0, x1, y = g.pad, g.pad + g.col_w, g.trend_y
+    weeks = r["npm_weeks"]
+    out = [txt(x0, y, "npm installs per week", size=g.text, fill="f-dim")]
+    if len(weeks) < 2:
+        out.append(txt(x0, y + 44, "No data yet", size=g.text, fill="f-dim"))
         return out
 
-    covered = r["attributed"] / r["additions"] if r["additions"] else 1
-    if covered < 0.95:
-        out.append(txt(x1, LANGS_Y + 12,
-                       f"{kilo(r['attributed'])} OF {kilo(r['additions'])} "
-                       f"LINES ATTRIBUTED", size=9, fill="f-dim",
-                       anchor="end", track=1.2))
+    out.append(txt(x1, y, comma(weeks[-1]), size=g.text, weight=600, anchor="end"))
+    top, bottom = y + 20, y + 80
+    peak = max(max(weeks), 1)
+    step = (x1 - x0) / (len(weeks) - 1)
+    points = [(x0 + i * step, bottom - (bottom - top) * v / peak)
+              for i, v in enumerate(weeks)]
+    line = " ".join(f"{px:.1f},{py:.1f}" for px, py in points)
+    out.append(f'<polygon points="{x0},{bottom} {line} {x1:.1f},{bottom}" '
+               f'class="f-accent" opacity="0.12"/>')
+    out.append(f'<polyline points="{line}" fill="none" stroke="{t["accent"]}" '
+               f'stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>')
+    ex, ey = points[-1]
+    out.append(f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="3.5" class="f-accent"/>')
+    return out
 
-    out.append(f'<clipPath id="langbar"><rect x="{x0}" y="{LANG_BAR_Y}" '
-               f'width="{x1 - x0}" height="{LANG_BAR_H}" rx="3"/></clipPath>')
+
+def percent(value, total):
+    share = 100 * value / total
+    return "<1%" if share < 1 else f"{share:.0f}%"
+
+
+def draw_langs(r, t, g):
+    """Slim stacked bar of code by language, legend in two columns."""
+    x0, x1, y = g.w - g.pad - g.col_w, g.w - g.pad, g.langs_y
+    out = [txt(x0, y, "Languages", size=g.text, fill="f-dim")]
+
+    entries = [(name, value, chip_color(name)) for name, value in r["code_langs"]]
+    if r["code_other"]:
+        entries.append(("Other", r["code_other"], t["faint"]))
+    total = sum(value for _, value, _ in entries)
+    if not total:
+        out.append(txt(x0, y + 44, "No data yet", size=g.text, fill="f-dim"))
+        return out
+
+    bar_y = y + 14
+    out.append(f'<clipPath id="langbar"><rect x="{x0}" y="{bar_y}" '
+               f'width="{x1 - x0}" height="6" rx="3"/></clipPath>')
     out.append('<g clip-path="url(#langbar)">')
     x = float(x0)
-    for name, value in segments:
+    for _, value, color in entries:
         w = (x1 - x0) * value / total
-        out.append(f'<rect x="{x:.1f}" y="{LANG_BAR_Y}" width="{w + 0.5:.1f}" '
-                   f'height="{LANG_BAR_H}" fill="{chip_color(name)}"/>')
+        out.append(f'<rect x="{x:.1f}" y="{bar_y}" width="{w + 0.5:.1f}" '
+                   f'height="6" fill="{color}"/>')
         x += w
-    out.append(rect(x, LANG_BAR_Y, x1 - x, LANG_BAR_H, fill="f-faint", opacity=0.6))
     out.append('</g>')
 
-    entries = [(name, kilo(value), chip_color(name)) for name, value in segments]
-    if r["lang_other"]:
-        entries.append(("other", kilo(r["lang_other"]), t["faint"]))
-
-    lx = float(x0)
-    for name, value, color in entries:
-        label = f"{name} {value}"
-        out.append(f'<circle cx="{lx + 3.5:.1f}" cy="{LANGS_Y + 52.5:.1f}" '
-                   f'r="3.2" fill="{color}"/>')
-        out.append(txt(lx + 13, LANGS_Y + 56, label, size=10, fill="f-dim"))
-        lx += 13 + advance(label, 10) + 20
+    rows = (len(entries) + 1) // 2
+    for i, (name, value, color) in enumerate(entries):
+        lx = x0 + (i // rows) * (g.legend_w + LEGEND_GAP)
+        ly = y + 42 + (i % rows) * g.legend_row
+        out.append(f'<circle cx="{lx + 4}" cy="{ly - 4.5}" r="4" fill="{color}"/>')
+        out.append(txt(lx + 16, ly, name, size=g.text))
+        out.append(txt(lx + g.legend_w, ly, percent(value, total), size=g.text,
+                       fill="f-dim", anchor="end"))
     return out
 
-LOC_COL, BAR_W, BAR_GAP = 96, 130, 48
-
-def draw_bays(r, t):
-    """One row per project. Deliberately no "last write" column: these ship and
-    then stay shipped, and a recency reading would score finished work as rot."""
-    x0, x1 = PAD, W - PAD
-    out = [txt(x0, BAYS_Y + 10, "DRIVE BAYS", size=9, fill="f-dim", track=1.8)]
-    out.append(txt(x1 - LOC_COL, BAYS_Y + 10, "LINES", size=9,
-                   fill="f-dim", anchor="end", track=1.2))
-    out.append(txt(x1, BAYS_Y + 10, "STATUS", size=9,
-                   fill="f-dim", anchor="end", track=1.2))
-    out.append(hline(x0, x1, BAYS_Y + 18, "edge"))
-
-    top = max((bay["loc"] for bay in r["bays"]), default=1) or 1
-    for i, bay in enumerate(r["bays"]):
-        y = BAYS_Y + 16 + (i + 1) * BAY_ROW - 8
-        out.append(txt(x0, y, f"{i}", size=9, fill="f-dim"))
-        out.append(txt(x0 + 18, y, bay["label"], size=12))
-
-        out.append(f'<circle cx="{x0 + 180:.1f}" cy="{y - 4:.1f}" r="3.2" '
-                   f'fill="{chip_color(bay["stack"])}"/>')
-        out.append(txt(x0 + 190, y, bay["stack"], size=10, fill="f-dim"))
-        out.append(txt(x0 + 300, y, bay["note"], size=10, fill="f-dim", opacity=0.75))
-
-        bx = x1 - LOC_COL - BAR_GAP - BAR_W
-        out.append(rect(bx, y - 8, BAR_W, 6, fill="f-faint", opacity=0.5, r=1))
-        if bay["loc"]:
-            out.append(rect(bx, y - 8, BAR_W * bay["loc"] / top, 6,
-                            fill="f-accent", r=1))
-        out.append(txt(x1 - LOC_COL, y, kilo(bay["loc"]) if bay["loc"] else "—",
-                       size=11, anchor="end"))
-        out.append(txt(x1, y, bay["status"], size=11, fill="f-dim", anchor="end"))
-    return out
-
-def draw_footer(r, t):
-    x0, x1 = PAD, W - PAD
-    out = [hline(x0, x1, FOOT_Y - 6, "edge")]
-    totals = (f"{comma(r['commits'])} commits · {r['repos']} repos · "
-              f"{r['uptime_y']} years")
-    out.append(txt(x0, FOOT_Y + 12, totals, size=10, fill="f-dim"))
-    out.append(txt(x1, FOOT_Y + 12, LINKS, size=10, fill="f-dim", anchor="end"))
-    return out
 
 def advance(text, size):
-    return len(text) * size * 0.6
+    """Slightly generous width estimate: these sans faces average about 0.5em."""
+    return len(text) * size * 0.55
 
 
 def check_fit(r):
-    x1 = W - PAD
     problems = []
-
-    totals = (f"{comma(r['commits'])} commits · {r['repos']} repos · "
-              f"{r['uptime_y']} years")
-    if PAD + advance(totals, 10) + 24 > x1 - advance(LINKS, 10):
-        problems.append(f"footer totals and LINKS collide: {LINKS!r}")
 
     cache = load_cache()
     for bay in BAYS:
@@ -761,29 +722,20 @@ def check_fit(r):
                 problems.append(f"no cache entry for {slug!r} — renamed, or "
                                 f"deleted? the row would silently undercount")
 
-    note_limit = x1 - LOC_COL - BAR_GAP - BAR_W - 12
-    bar_edge = x1 - LOC_COL - BAR_GAP
-    for bay in r["bays"]:
-        if PAD + 18 + advance(bay["label"], 12) > PAD + 180 - 8:
-            problems.append(f"label overruns the stack column: {bay['label']!r}")
-        lines = kilo(bay["loc"]) if bay["loc"] else "—"
-        if x1 - LOC_COL - advance(lines, 11) < bar_edge:
-            problems.append(f"lines value runs back into its bar: {lines!r}")
-        if PAD + 190 + advance(bay["stack"], 10) > PAD + 300 - 8:
-            problems.append(f"stack overruns its column: {bay['stack']!r}")
-        if PAD + 300 + advance(bay["note"], 10) > note_limit:
-            problems.append(f"note runs into the bar: {bay['note']!r}")
-        if advance(bay["status"], 11) + 12 > LOC_COL:
-            problems.append(f"status overruns the lines column: {bay['status']!r}")
-
-    if PAD + advance(NAME, 17) + advance(NAME, 17) * 0.14 > x1 - 200:
-        problems.append(f"NAME crowds the status cluster: {NAME!r}")
-
-    legend = sum(13 + advance(f"{n} {kilo(v)}", 10) + 20 for n, v in r["langs"])
-    if r["lang_other"]:
-        legend += 13 + advance(f"other {kilo(r['lang_other'])}", 10) + 20
-    if legend > x1 - PAD:
-        problems.append(f"language legend needs {legend:.0f}px of {x1 - PAD}px")
+    for suffix, g in LAYOUTS.items():
+        where = suffix.strip("_") or "desktop"
+        header = g.w - 2 * g.pad if g.stacked else g.w / 2 - g.pad
+        for text, size in ((NAME, g.name_size), (ROLE, g.text), (EXPERIENCE, g.text)):
+            if advance(text, size) > header:
+                problems.append(f"{where}: header text is too long: {text!r}")
+        width = (g.w - 2 * g.pad) / g.total_cols
+        for value, caption in totals(r):
+            if max(advance(value, 34), advance(caption, g.text)) > width - 8:
+                problems.append(f"{where}: total overruns its column: "
+                                f"{value!r} {caption!r}")
+        for name, _ in r["code_langs"]:
+            if 16 + advance(name, g.text) + advance("<1%", g.text) > g.legend_w:
+                problems.append(f"{where}: language overruns its column: {name!r}")
 
     if problems:
         for problem in problems:
@@ -791,33 +743,26 @@ def check_fit(r):
         raise SystemExit("Panel content overflows; shorten the values above.")
 
 
-def render(theme_name, r):
-    t = THEMES[theme_name]
+def render(theme_name, r, layout=""):
+    t, g = THEMES[theme_name], LAYOUTS[layout]
     body = []
-    body += draw_header(r, t)
-    body += draw_cards(r, t)
-    body += draw_langs(r, t)
-    body += draw_bays(r, t)
-    body += draw_footer(r, t)
+    body += draw_header(r, t, g)
+    body += draw_totals(r, t, g)
+    body += draw_trend(r, t, g)
+    body += draw_langs(r, t, g)
 
     fills = "\n".join(f".f-{k} {{fill: {v};}}" for k, v in t.items())
-    strokes = "\n".join(f".s-{k} {{stroke: {v};}}" for k, v in t.items())
 
     return f"""<?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}"
-     viewBox="0 0 {W} {H}" font-family="{FONT}" role="img"
+<svg xmlns="http://www.w3.org/2000/svg" width="{g.w}" height="{g.h}"
+     viewBox="0 0 {g.w} {g.h}" font-family="{FONT}" role="img"
      aria-label="{esc(NAME)} — GitHub activity readout">
 <title>{esc(NAME)} — GitHub activity readout</title>
 <style>
 text {{fill: {t['fg']};}}
 {fills}
-{strokes}
-line {{stroke-width: 1;}}
-#led {{animation: pulse 2.4s ease-in-out infinite;}}
-@keyframes pulse {{0%,100% {{opacity: 1;}} 50% {{opacity: 0.25;}}}}
-@media (prefers-reduced-motion: reduce) {{#led {{animation: none;}}}}
 </style>
-<rect width="{W}" height="{H}" class="f-bg" rx="10"/>
+<rect x="0.5" y="0.5" width="{g.w - 1}" height="{g.h - 1}" rx="12" class="f-bg" stroke="{t['edge']}"/>
 {chr(10).join(body)}
 <!--readings {json.dumps(r, sort_keys=True)} -->
 </svg>
@@ -828,6 +773,7 @@ def main():
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("ACCESS_TOKEN")
     prev = previous_readings()
     npm = fetch_npm(NPM_PACKAGES)
+    failure = None
     try:
         if token:
             raw = fetch_authenticated(token)
@@ -840,6 +786,7 @@ def main():
         if prev:
             readings = backfill(readings, prev)
     except Exception as exc:
+        failure = exc
         print(f"Fetch failed ({exc}); reusing last known readings.", file=sys.stderr)
         readings = prev
         if readings is None:
@@ -849,12 +796,19 @@ def main():
     readings = normalize(readings)
     check_fit(readings)
 
-    pages = {name: render(name, readings) for name in ("dark", "light")}
-    for name, svg in pages.items():
-        path = os.path.join(HERE, f"{name}_mode.svg")
-        with open(path, "w") as f:
-            f.write(svg)
-        print(f"wrote {path}")
+    for theme in THEMES:
+        for suffix in LAYOUTS:
+            path = os.path.join(HERE, f"{theme}_mode{suffix}.svg")
+            with open(path, "w") as f:
+                f.write(render(theme, readings, suffix))
+            print(f"wrote {path}")
+
+    # Exit non-zero so the workflow goes red. Exiting clean here once hid two
+    # months of failed fetches, until GitHub disabled the schedule as inactive.
+    if failure is not None:
+        hint = (" — PROFILE_TOKEN has expired or been revoked"
+                if getattr(failure, "code", None) == 401 else "")
+        raise SystemExit(f"Stats were not refreshed: {failure}{hint}")
 
 
 if __name__ == "__main__":

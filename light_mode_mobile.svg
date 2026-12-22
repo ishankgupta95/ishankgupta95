@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560"
+     viewBox="0 0 400 560" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" role="img"
+     aria-label="Ishank Gupta — GitHub activity readout">
+<title>Ishank Gupta — GitHub activity readout</title>
+<style>
+text {fill: #1f2328;}
+.f-bg {fill: #ffffff;}
+.f-edge {fill: #d8dee4;}
+.f-fg {fill: #1f2328;}
+.f-dim {fill: #59636e;}
+.f-faint {fill: #afb8c1;}
+.f-accent {fill: #0d7d92;}
+</style>
+<rect x="0.5" y="0.5" width="399" height="559" rx="12" class="f-bg" stroke="#d8dee4"/>
+<text x="24.0" y="50.0" font-size="24" class="fg" font-weight="600">Ishank Gupta</text>
+<text x="24.0" y="75.0" font-size="14" class="f-dim">Project Lead at Persistent</text>
+<text x="24.0" y="96.0" font-size="14" class="f-dim">10 years of software engineering experience</text>
+<text x="24.0" y="156.0" font-size="34" class="fg" letter-spacing="-0.8" font-weight="600">2,049</text>
+<text x="24.0" y="179.0" font-size="14" class="f-dim">commits</text>
+<text x="200.0" y="156.0" font-size="34" class="fg" letter-spacing="-0.8" font-weight="600">28.1k</text>
+<text x="200.0" y="179.0" font-size="14" class="f-dim">npm installs a year</text>
+<text x="24.0" y="234.0" font-size="34" class="fg" letter-spacing="-0.8" font-weight="600">37</text>
+<text x="24.0" y="257.0" font-size="14" class="f-dim">npm releases</text>
+<text x="200.0" y="234.0" font-size="34" class="fg" letter-spacing="-0.8" font-weight="600">5</text>
+<text x="200.0" y="257.0" font-size="14" class="f-dim">projects shipped</text>
+<text x="24.0" y="304.0" font-size="14" class="f-dim">npm installs per week</text>
+<text x="376.0" y="304.0" font-size="14" class="fg" text-anchor="end" font-weight="600">1,587</text>
+<polygon points="24,384 24.0,370.3 33.3,343.5 42.5,374.5 51.8,375.9 61.1,367.1 70.3,378.1 79.6,361.7 88.8,371.0 98.1,379.1 107.4,373.6 116.6,365.3 125.9,380.1 135.2,378.5 144.4,378.5 153.7,377.7 162.9,379.0 172.2,376.4 181.5,362.0 190.7,348.4 200.0,352.4 209.3,327.6 218.5,363.1 227.8,359.8 237.1,347.2 246.3,350.5 255.6,349.6 264.8,339.1 274.1,334.7 283.4,330.3 292.6,343.3 301.9,352.1 311.2,350.2 320.4,331.6 329.7,340.3 338.9,354.3 348.2,361.4 357.5,341.2 366.7,332.4 376.0,324.0 376.0,384" class="f-accent" opacity="0.12"/>
+<polyline points="24.0,370.3 33.3,343.5 42.5,374.5 51.8,375.9 61.1,367.1 70.3,378.1 79.6,361.7 88.8,371.0 98.1,379.1 107.4,373.6 116.6,365.3 125.9,380.1 135.2,378.5 144.4,378.5 153.7,377.7 162.9,379.0 172.2,376.4 181.5,362.0 190.7,348.4 200.0,352.4 209.3,327.6 218.5,363.1 227.8,359.8 237.1,347.2 246.3,350.5 255.6,349.6 264.8,339.1 274.1,334.7 283.4,330.3 292.6,343.3 301.9,352.1 311.2,350.2 320.4,331.6 329.7,340.3 338.9,354.3 348.2,361.4 357.5,341.2 366.7,332.4 376.0,324.0" fill="none" stroke="#0d7d92" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="376.0" cy="324.0" r="3.5" class="f-accent"/>
+<text x="24.0" y="430.0" font-size="14" class="f-dim">Languages</text>
+<clipPath id="langbar"><rect x="24" y="444" width="352" height="6" rx="3"/></clipPath>
+<g clip-path="url(#langbar)">
+<rect x="24.0" y="444" width="277.2" height="6" fill="#3178c6"/>
+<rect x="300.7" y="444" width="35.0" height="6" fill="#00add8"/>
+<rect x="335.2" y="444" width="15.7" height="6" fill="#178600"/>
+<rect x="350.3" y="444" width="9.2" height="6" fill="#f1e05a"/>
+<rect x="359.0" y="444" width="6.5" height="6" fill="#3572a5"/>
+<rect x="365.0" y="444" width="11.5" height="6" fill="#afb8c1"/>
+</g>
+<circle cx="28.0" cy="467.5" r="4" fill="#3178c6"/>
+<text x="40.0" y="472.0" font-size="14" class="fg">TypeScript</text>
+<text x="186.0" y="472.0" font-size="14" class="f-dim" text-anchor="end">79%</text>
+<circle cx="28.0" cy="491.5" r="4" fill="#00add8"/>
+<text x="40.0" y="496.0" font-size="14" class="fg">Go</text>
+<text x="186.0" y="496.0" font-size="14" class="f-dim" text-anchor="end">10%</text>
+<circle cx="28.0" cy="515.5" r="4" fill="#178600"/>
+<text x="40.0" y="520.0" font-size="14" class="fg">C#</text>
+<text x="186.0" y="520.0" font-size="14" class="f-dim" text-anchor="end">4%</text>
+<circle cx="218.0" cy="467.5" r="4" fill="#f1e05a"/>
+<text x="230.0" y="472.0" font-size="14" class="fg">JavaScript</text>
+<text x="376.0" y="472.0" font-size="14" class="f-dim" text-anchor="end">2%</text>
+<circle cx="218.0" cy="491.5" r="4" fill="#3572a5"/>
+<text x="230.0" y="496.0" font-size="14" class="fg">Python</text>
+<text x="376.0" y="496.0" font-size="14" class="f-dim" text-anchor="end">2%</text>
+<circle cx="218.0" cy="515.5" r="4" fill="#afb8c1"/>
+<text x="230.0" y="520.0" font-size="14" class="fg">Other</text>
+<text x="376.0" y="520.0" font-size="14" class="f-dim" text-anchor="end">3%</text>
+<!--readings {"additions": 3452460, "attributed": 3452162, "bays": [{"label": "panchang", "loc": 2426930, "note": "Go \u00b7 ephemeris core", "stack": "TypeScript", "status": "npm"}, {"label": "dharmagya", "loc": 430028, "note": "ios \u00b7 android \u00b7 web", "stack": "React Native", "status": "app store"}, {"label": "transmute", "loc": 316530, "note": "browser only", "stack": "WebAssembly", "status": "live"}, {"label": "onstage", "loc": 39309, "note": "store assets", "stack": "Canvas", "status": "live"}, {"label": "pc vitals", "loc": 23593, "note": "windows taskbar", "stack": "C#", "status": "live"}], "code_langs": [["TypeScript", 18261254], ["Go", 2277244], ["C#", 1002227], ["JavaScript", 571421], ["Python", 396912]], "code_other": 725501, "commits": 2049, "deletions": 534334, "lang_other": 52986, "langs": [["TypeScript", 2073062], ["Go", 1178191], ["JavaScript", 91651], ["Java", 32679], ["C#", 23593]], "npm_packages": ["panchang-ts"], "npm_releases": 37, "npm_total": 28140, "npm_weeks": [363, 1071, 252, 215, 447, 156, 591, 343, 130, 276, 494, 103, 146, 145, 167, 131, 200, 582, 941, 836, 1491, 554, 639, 974, 887, 910, 1187, 1303, 1420, 1076, 845, 893, 1387, 1157, 785, 597, 1131, 1366, 1587], "repos": 20, "shipped": 5, "stamp": "2026-12-22 04:31 UTC", "uptime_d": 343, "uptime_y": 10} -->
+</svg>
