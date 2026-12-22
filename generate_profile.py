@@ -67,7 +67,7 @@ def chip_color(name):
     return f"hsl({sum(ord(c) * 7 for c in name) % 360}, 52%, 56%)"
 
 # ─────────────────────────────────────────────────────────────────────────
-# Layout — totals, a trend line and a language bar, for desktop and phone.
+# Layout — totals and a language bar, for desktop and phone.
 # ─────────────────────────────────────────────────────────────────────────
 
 FONT = ("-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',"
@@ -78,7 +78,8 @@ LEGEND_GAP = 28
 
 def layout(**spec):
     g = SimpleNamespace(**spec)
-    g.legend_w = (g.col_w - LEGEND_GAP) / 2
+    gaps = LEGEND_GAP * (g.legend_cols - 1)
+    g.legend_w = (g.w - 2 * g.pad - gaps) / g.legend_cols
     return g
 
 
@@ -86,25 +87,25 @@ def layout(**spec):
 # to a phone, the desktop panel's captions shrink to about 5px.
 LAYOUTS = {
     "": layout(
-        w=840, h=308, pad=36, text=13, stacked=False,
+        w=840, h=288, pad=36, text=13, stacked=False,
         name_size=22, name_y=50, role_y=72, exp_y=50,
         total_cols=4, total_row=0, totals_y=132,
-        col_w=360, trend_y=196, langs_y=196, legend_row=20),
+        langs_y=196, legend_cols=3, legend_row=20),
     "_mobile": layout(
-        w=400, h=560, pad=24, text=14, stacked=True,
+        w=400, h=434, pad=24, text=14, stacked=True,
         name_size=24, name_y=50, role_y=75, exp_y=96,
         total_cols=2, total_row=78, totals_y=156,
-        col_w=352, trend_y=304, langs_y=430, legend_row=24),
+        langs_y=304, legend_cols=2, legend_row=24),
 }
 
 THEMES = {
     "dark": {
         "bg": "#0d1117", "edge": "#262c36", "fg": "#f0f3f6", "dim": "#8d96a0",
-        "faint": "#4b535d", "accent": "#4fc3d9",
+        "faint": "#4b535d",
     },
     "light": {
         "bg": "#ffffff", "edge": "#d8dee4", "fg": "#1f2328", "dim": "#59636e",
-        "faint": "#afb8c1", "accent": "#0d7d92",
+        "faint": "#afb8c1",
     },
 }
 
@@ -560,6 +561,7 @@ def derive(raw):
     npm = raw.get("npm") or {}
 
     readings = {
+        # Not drawn on the panel, but the portfolio site's stats sync reads it.
         "npm_weeks": npm.get("weeks", []), "npm_total": npm.get("total", 0),
         "npm_releases": npm.get("releases", 0),
         "npm_packages": NPM_PACKAGES,
@@ -641,39 +643,14 @@ def draw_totals(r, t, g):
     return out
 
 
-def draw_trend(r, t, g):
-    """Weekly npm installs as a single line with a soft fill under it."""
-    x0, x1, y = g.pad, g.pad + g.col_w, g.trend_y
-    weeks = r["npm_weeks"]
-    out = [txt(x0, y, "npm installs per week", size=g.text, fill="f-dim")]
-    if len(weeks) < 2:
-        out.append(txt(x0, y + 44, "No data yet", size=g.text, fill="f-dim"))
-        return out
-
-    out.append(txt(x1, y, comma(weeks[-1]), size=g.text, weight=600, anchor="end"))
-    top, bottom = y + 20, y + 80
-    peak = max(max(weeks), 1)
-    step = (x1 - x0) / (len(weeks) - 1)
-    points = [(x0 + i * step, bottom - (bottom - top) * v / peak)
-              for i, v in enumerate(weeks)]
-    line = " ".join(f"{px:.1f},{py:.1f}" for px, py in points)
-    out.append(f'<polygon points="{x0},{bottom} {line} {x1:.1f},{bottom}" '
-               f'class="f-accent" opacity="0.12"/>')
-    out.append(f'<polyline points="{line}" fill="none" stroke="{t["accent"]}" '
-               f'stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>')
-    ex, ey = points[-1]
-    out.append(f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="3.5" class="f-accent"/>')
-    return out
-
-
 def percent(value, total):
     share = 100 * value / total
     return "<1%" if share < 1 else f"{share:.0f}%"
 
 
 def draw_langs(r, t, g):
-    """Slim stacked bar of code by language, legend in two columns."""
-    x0, x1, y = g.w - g.pad - g.col_w, g.w - g.pad, g.langs_y
+    """Slim stacked bar of code by language, legend in columns under it."""
+    x0, x1, y = g.pad, g.w - g.pad, g.langs_y
     out = [txt(x0, y, "Languages", size=g.text, fill="f-dim")]
 
     entries = [(name, value, chip_color(name)) for name, value in r["code_langs"]]
@@ -696,11 +673,11 @@ def draw_langs(r, t, g):
         x += w
     out.append('</g>')
 
-    rows = (len(entries) + 1) // 2
+    rows = -(-len(entries) // g.legend_cols)  # rounded up
     for i, (name, value, color) in enumerate(entries):
         lx = x0 + (i // rows) * (g.legend_w + LEGEND_GAP)
         ly = y + 42 + (i % rows) * g.legend_row
-        out.append(f'<circle cx="{lx + 4}" cy="{ly - 4.5}" r="4" fill="{color}"/>')
+        out.append(f'<circle cx="{lx + 4:.1f}" cy="{ly - 4.5}" r="4" fill="{color}"/>')
         out.append(txt(lx + 16, ly, name, size=g.text))
         out.append(txt(lx + g.legend_w, ly, percent(value, total), size=g.text,
                        fill="f-dim", anchor="end"))
@@ -748,7 +725,6 @@ def render(theme_name, r, layout=""):
     body = []
     body += draw_header(r, t, g)
     body += draw_totals(r, t, g)
-    body += draw_trend(r, t, g)
     body += draw_langs(r, t, g)
 
     fills = "\n".join(f".f-{k} {{fill: {v};}}" for k, v in t.items())
