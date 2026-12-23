@@ -22,12 +22,12 @@
   "v": 3
  },
  "ishankgupta95/PCVitals": {
-  "additions": 23593,
-  "deletions": 1098,
-  "head": "d6e44dabe93f86a3c9b5fab919c11a3ad8c89dd6",
+  "additions": 25141,
+  "deletions": 1257,
+  "head": "c9077536af6e7f95f310ff4e7d56dd8da0558dbd",
   "id": "R_kgDOVXz2Aw",
   "languages": {
-   "C#": 1002227
+   "C#": 1073527
   },
   "v": 3
  },
@@ -58,14 +58,14 @@
   "v": 3
  },
  "ishankgupta95/dharmagya-website": {
-  "additions": 169935,
-  "deletions": 61377,
-  "head": "c5da290d407243b9c2ed245d95e6f8dcdee29285",
+  "additions": 179162,
+  "deletions": 66707,
+  "head": "0bf2746eb16227cead28cab9711b33512ad7a241",
   "id": "R_kgDORwzlMQ",
   "languages": {
-   "CSS": 46316,
+   "CSS": 63360,
    "JavaScript": 29334,
-   "TypeScript": 2419060
+   "TypeScript": 2430135
   },
   "v": 3
  },
@@ -81,12 +81,12 @@
   "v": 3
  },
  "ishankgupta95/ishankgupta95": {
-  "additions": 2645,
-  "deletions": 1518,
-  "head": "3f2d6215b0500ecf4df6a6b8d65dc71f60996050",
+  "additions": 2648,
+  "deletions": 1521,
+  "head": "4125d7a4e81204205b956cfc1a068b065d1bf54d",
   "id": "R_kgDOO79shA",
   "languages": {
-   "Python": 32792
+   "Python": 31692
   },
   "v": 3
  },
@@ -135,28 +135,30 @@
   "v": 3
  },
  "ishankgupta95/panchang": {
-  "additions": 2426993,
-  "deletions": 221019,
-  "head": "a1861b7f1940c5599451d67f0508925799003eab",
+  "additions": 2610911,
+  "deletions": 251235,
+  "head": "99bc96fde0b7e583b88dd1251f85866471983fe5",
   "id": "R_kgDORuJnKQ",
   "languages": {
-   "Go": 2255915,
-   "JavaScript": 77919,
-   "Shell": 13310,
-   "TypeScript": 2304938
+   "Go": 2321537,
+   "Java": 1974585,
+   "JavaScript": 96906,
+   "Rust": 1669961,
+   "Shell": 36035,
+   "TypeScript": 2521189
   },
   "v": 3
  },
  "ishankgupta95/portfolio-website": {
-  "additions": 14051,
-  "deletions": 4860,
-  "head": "1faf3179d13848c85ab373e1d11f98c02677ca5f",
+  "additions": 18080,
+  "deletions": 7976,
+  "head": "e5003805121ed52cc227f6a5f22546d8cc800280",
   "id": "R_kgDORjGZgQ",
   "languages": {
-   "CSS": 34255,
-   "HTML": 942,
-   "JavaScript": 5205,
-   "TypeScript": 99420
+   "CSS": 21822,
+   "HTML": 796,
+   "JavaScript": 5127,
+   "TypeScript": 162603
   },
   "v": 3
  },
