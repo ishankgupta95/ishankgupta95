@@ -10,9 +10,9 @@
 ## Projects
 
 ### [panchang](https://github.com/ishankgupta95/panchang)
-A Hindu calendar and Jyotish engine with its own ephemeris: tithi, nakshatra, muhurta, festivals, birth charts and more. Available in TypeScript and Go with no runtime dependencies, and every change is checked to make sure both give the same answers.
+A Hindu calendar and Jyotish engine with its own ephemeris: tithi, nakshatra, muhurta, festivals, birth charts and more. Available in TypeScript, Go, Rust and Java with no runtime dependencies, and every change is checked to make sure all four give the same answers.
 
-[npm](https://www.npmjs.com/package/panchang-ts) · [Go package](https://pkg.go.dev/github.com/ishankgupta95/panchang/source/go/v5/panchang) · [Docs](https://dharmagya.app/docs/panchang-ts)
+[npm](https://www.npmjs.com/package/panchang-ts) · [Go package](https://pkg.go.dev/github.com/ishankgupta95/panchang/source/go/v5/panchang) · [Rust crate](https://crates.io/crates/panchang) · [Java on Maven Central](https://central.sonatype.com/artifact/io.github.ishankgupta95/panchang) · [Docs](https://dharmagya.app/docs/panchang)
 
 ### [Dharmagya](https://dharmagya.app)
 Daily Panchang, aartis, chalisas, muhurat and the Hindu calendar, built on panchang. The mobile app is offline-first, with a web version alongside it.

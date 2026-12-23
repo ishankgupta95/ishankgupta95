@@ -23,7 +23,7 @@ FALLBACK_SINCE = datetime(2016, 1, 15, tzinfo=timezone.utc)
 # is an app and a website, and the row should read as the whole product.
 BAYS = [
     {"label": "panchang", "slugs": ["ishankgupta95/panchang"],
-     "stack": "TypeScript", "note": "Go · ephemeris core", "status": "npm"},
+     "stack": "TypeScript", "note": "Go · Rust · Java", "status": "npm"},
     {"label": "dharmagya", "stack": "React Native", "status": "app store",
      "slugs": ["ishankgupta95/dharmagya", "ishankgupta95/dharmagya-website"],
      "note": "ios · android · web"},
